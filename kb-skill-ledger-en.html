@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KB Ledger — Skill Session Generator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjoiS0IgTGVkZ2VyIFx1MjAxNCBTa2lsbCBTZXNzaW9uIEdlbmVyYXRvciIsInNob3J0X25hbWUiOiJLQiBMZWRnZXIiLCJkZXNjcmlwdGlvbiI6IktldHRsZWJlbGwgd29ya291dCBnZW5lcmF0b3IgZm9yIFN0cm9uZ0ZpcnN0IHNraWxsIG1haW50ZW5hbmNlIiwic3RhcnRfdXJsIjoiLiIsImRpc3BsYXkiOiJzdGFuZGFsb25lIiwiYmFja2dyb3VuZF9jb2xvciI6IiMxNDE0MTQiLCJ0aGVtZV9jb2xvciI6IiMxNDE0MTQiLCJvcmllbnRhdGlvbiI6InBvcnRyYWl0IiwiaWNvbnMiOlt7InNyYyI6ImRhdGE6aW1hZ2UvcG5nO2Jhc2U2NCxpVkJPUncwS0dnb0FBQUFOU1VoRVVnQUFBTUFBQUFEQUNBWUFBQUJTM0d3SEFBQUZzRWxFUVZSNG5PM2RUVzdjUmhSRjRWS1FMUWdDdkFRQkhqZ2I4Q1l5eXlCcjA4Q3piTUliaUFjR3Nva3N3aGxJamJUbzdpYlpyQ0xmdmZkOFkvK1FWZSt3S01tU0g1NmVQdnhvUUtoZmpyNEE0RWdFZ0dnRWdHZ0VnR2dFZ0dnRWdHZ0VnR2dFZ0dnRWdHZ0VnR2dFZ0dnRWdHaS9IbjBCS1Y2ZUgxZjkrai8vK1hmUWxlRGNBLzhhZEl5MUF6K0hJTVlnZ0k1NkQvMDF4TkFQQVhTdzErQlBFY0oyQkxEQlVZTS9SUWozSTRBN1ZCbjhLVUpZajArRHJsUjErRnVyZlcxVkVjQUtDZ09tY0kyVjhBcTBnT3BROFVvMGp4TmdodXJ3dDZaOTdYc2hnQnNjQnNqaEhrWWlnQ3VjQnNmcFhub2pnQXNjQjhieG5ub2dBRVFqZ0Fubko2WHp2ZDJMVDRPZTJXTkE1ajQxV2VFYWtoREFtNUdEZCsvQVZid21OM3hEekNBOUJ1ejh6K0QxWlF3K0JtZ2EzN3pTKzg4a3FGY0UwTm5JVnd0ZVcvcUwveGlnMTVOdzcrRlV2ZTVxT0FFNk9HS0kwZ2UzbCtnQWVBOW1EYUlENk9ISUp6R253SFlFc0VHRkFheHdEY3BpQTloNjlGY2F2SzNYa3Z3YUZCc0EwQm9CSUJ3QjNLSFM2ODlKeFd0U0VCbEE4anZ2TmFsckVoa0FjRUlBSzFWKzFhaDhiVlVSQUtJUkFLSVJBS0lSQUtJUkFLSVJBS0lSQUtMeFV5RldlbmwrUE94bisxVDRtVUp1T0FFUUxUSUF2bUw2czlRMWlReGdxNHF2R2hXdlNRRUJJQm9CSUZwc0FFN2ZSK3YwL2MxN2l3Mmdod29SVkxnR1pRU3cwWkVEeVBCdkZ4MUE4dEYva3I0RzBRSDBjc1NUbUtkL0gvRUI5SG9Ddmp3LzdqS1VQZitlOUtkL2F3VFEzY2dJZU9yM1J3QXQ4MG1ZZU0rWEVBQ2lFY0NicENkaTByM09JWUF6Q1lPUmNJOXJFTUNFODRBNDM5dTlDQURSQ09BQ3h5ZWw0ejMxUUFCWE9BMk0wNzMwRnYvL0JNL1orc1duMzc3OHRlbjMvLzNINzV0K1A4Ti9Hd0Vzc0RTQ3JjTysxTklvR1A1NUJMRENOSVM5Qm43T05BZ0dmemtDV09uN3Q2OUhYOEpOSHo5OVB2b1NwQkRBUXRVSGY0b1FsaUdBR1dxRFAwVUl0eEhBRmVxRFAwVUlseEhBaE52Z1R4SENld1R3eG4zd3B3amhGVjhKYm5uRDMxcm1QVjhTZlFJd0JLK1NUNFBZRTREaC8xL3lXc1NkQU1tYnZVVGFhUkIxQWpEODg5TFdLQ2FBdEkzZEltbXRJZ0pJMnRCZVV0Yk1Qb0NValJ3aFllMnNBMGpZd05IYzE5QTJBUGVOMjVQeldsb0c0THhoUjNGZFU3c0FYRGVxQXNlMXRRckFjWU9xY1Z0anF3Q0F0V3dDY0hzeVZlYTAxaFlCT0cySUNwYzFsdy9BWlNNVU9heTlmQURBRnRJQk9EeUIxS252Z1hRQXdGYXlBYWcvZVp3bzc0VmtBTW9MN2twMVR5UURBSHFSQzBEMVNaTkFjVy9rQWdCNklnQkVrd3BBOFloTm83WkhVZ0VBdmNrRW9QWmtTYWEwVnpJQkFDTVFBS0pKQktCMHBPS1Z5cDVKQkFDTVFnQ0lSZ0NJVmo0QWxYZEovRXhoNzhvSEFJeEVBSWhHQUloR0FJaFdPZ0NGRDZKd1cvVTlMQjBBTUJvQklCb0JJQm9CSUJvQklCb0JJQm9CSUJvQklCb0JJQm9CSUJvQklCb0JJQm9CSUJvQklGcnBBRDUrK256MEpXQ2o2bnRZT2dCZ05BSkFOQUpBTkFKQXRQSUJWUDhnQ3RjcDdGMzVBSUNSQ0FEUkNBRFJKQUpRZUpmRWV5cDdKaEVBTUFvQklKcE1BQ3BIS3JUMlNpWUFZQVNwQUpTZUxLblU5a2dxQUtBM0FrQTB1UURVanRna2luc2pGd0RRazJRQWlrOGFkNnA3SWhsQWE3b0w3a2g1TDJRREFIcVFEa0Q1eWVOQ2ZRK2tBd0Mya2c5QS9RbWt6R0h0NVFOb3pXTWoxTGlzdVVVQXJmbHNpQUtudGJZSkFMaUhWUUJPVDZhcTNOYllLb0RXL0Rhb0VzZTF0UXVnTmMrTk9wcnJtbG9HMEpydmhoM0JlUzF0QTJqTmUrUDI0cjZHMWdHMDVyK0JJeVdzblgwQXJXVnNaRzhwYXhZUlFHczVHOXBEMGxyRkJOQmExc2JlSzIyTkhwNmVQdnc0K2lLTzhQM2IxNk12b1pTMHdUK0pPZ0hPcFc3NEpjbHJFWHNDbkVzOURaSUgveVQyQkRpWE9BaUo5M3dKSjhDRSsybkE0TDlIQUZlNGhjRGdYMFlBTTlSRFlQQnZJNENGMUVKZzhKY2hnSldxaDhEZ3IwTUFHMVNKZ2FHL0h3RjB0RmNRREh3L0JERFkxaWdZOXJFSUFOSDRTakNpRVFDaUVRQ2lFUUNpRVFDaS9RZXZRNTBXVGFmN0dBQUFBQUJKUlU1RXJrSmdnZz09Iiwic2l6ZXMiOiIxOTJ4MTkyIiwidHlwZSI6ImltYWdlL3BuZyIsInB1cnBvc2UiOiJhbnkifSx7InNyYyI6ImRhdGE6aW1hZ2UvcG5nO2Jhc2U2NCxpVkJPUncwS0dnb0FBQUFOU1VoRVVnQUFBZ0FBQUFJQUNBWUFBQUQwZU5UNkFBQVFsVWxFUVZSNG5PM2R3WkVjeDdXRzBRYURMaUFtQWlZZ2dndktBVHFoblJhMERRdnQ1QVFkRUJlTW9CTTBBbHFBRUlBWjlIUlhWMVpsM3Z1ZnMzOVNzenJ6NWxmWkk3NDNUMC92UGw0QWdDZy96UDRBQU1ENUJBQUFCQklBQUJCSUFBQkFJQUVBQUlFRUFBQUVFZ0FBRUVnQUFFQWdBUUFBZ1FRQUFBUVNBQUFRU0FBQVFDQUJBQUNCQkFBQUJCSUFBQkJJQUFCQUlBRUFBSUVFQUFBRUVnQUFFRWdBQUVBZ0FRQUFnUVFBQUFRU0FBQVFTQUFBUUNBQkFBQ0JCQUFBQkJJQUFCQklBQUJBSUFFQUFJRUVBQUFFRWdBQUVFZ0FBRUFnQVFBQWdRUUFBQVFTQUFBUTZNZlpId0E0eG9mM2I0ZjlaLzM2NTEvRC9yT0FOYng1ZW5yM2NmYUhBQjR6OHBCL2xEaUFtZ1FBRkxIQ1lYOHZVUURyRXdDd3FFb0gvaTJDQU5ZakFHQWhuUTc5YThRQXJFRUF3R1FKaC80MVlnRG1FUUF3U2ZMQi81d1FnUE1KQURpUlEvODJNUURuRUFCd0FnZi9ka0lBamlVQTRFQU8vdjJFQUJ4REFNQUJIUHpqQ1FFWVN3REFRQTcrNHdrQkdFTUF3QUFPL3ZNSkFkakgvemRBMk1uaFA0Zm5EdnU0QVlBSE9ZRFc0VFlBdGhNQXNKR0RmMTFDQU83bkp3RFl3T0cvTnQ4UDNFOEF3SjBjTGpYNG51QStmZ0tBR3h3b2RmbEpBSzV6QXdDdmNQalg1dnVENndRQVhPSHc2TUgzQ04vbkp3QjR4b0hSbDU4RTRBczNBUEFWaDM5dnZsLzRRZ0RBM3h3T0dYelA4SWtBZ0l0RElZM3ZHd1FBT0F4QytkNUpKd0NJNWhESTV2c25tUUFnbHVIUDVXSWRrRXNBRU1uUTUydldBNGtFQUhFTWU3N0h1aUNOQUNDS0ljOXJyQStTQ0FCaUdPN2N3em9oaFFBZ2dxSE9GdFlMQ1FRQTdSbm1QTUs2b1RzQkFBQ0JCQUN0ZVl0akQrdUh6Z1FBYlJuZWpHQWQwWlVBb0NWRG01R3NKem9TQUFBUVNBRFFqcmMxam1CZDBjMmJwNmQzSDJkL0NCakZrSDdwMXovL2V2ai8xdk44YWMvemhKVUlBTnB3V0oxek9Ibk9Jb0FlZnB6OUFZQjl6ajZNdnY3dkV3TlFseHNBV2tnN2lGWjhBL1VkUUMxdUFLQ0kxUThjTndOUWl4c0F5dXQrMkt4KzhML0dkd1ByRWdDVTF2bUE2WFM0K0o1Z1BmNDlBTENnYm9kS3QzOGU2TUFOQUdWMWZLdE1PQ2g5YjdBR053Q3dpSlJESk9XZkUxYm5Cb0NTT3IxRkpoK0l2a2VZeHcwQVRKUithS1QvODhOTUFvQnl1cncxT3Z3KzZmSWN1cXhMY2dnQW1LRExvVGVLNXdIbjh6Y0FsRkw5TGN0QmQ1dnZHTTdoQmdCTzRtQzRqK2NFNXhBQWxGSDV6ZENodGszbDUxVjVuWkpGQUFCQUlBRUFCNnY4Tmp1VDV3YkhFZ0NVVVBWYTFTRzJUOVhuVjNXOWtrVUF3RUdxSGw2cjhSemhHQUtBNVZWOG0zSm9qVlh4ZVZaY3QyUVJBQUFRU0FEQVlCWGZWaXZ3WEdFc0FjRFNxbDJqT3FTT1ZlMzVWbHUvWkJFQUFCQklBTUFnMWQ1T3EvS2NZUXdCd0xJcVhaODZsTTVWNlhsWFdzZGtFUUFBRUVnQXdFNlYza1k3OGR4aEh3RUFBSUVFQUV1cThydXB0OUM1cWp6L0t1dVpMQUlBQUFJSkFBQUlKQURnUVZXdW43dnpQY0JqQkFBQUJCSUFMTWNmVE5HUmRjMXFCQUE4d0xYeldud2ZzSjBBQUlCQUFnQUFBZ2tBMk1oMTg1cDhMN0NOQUFDQVFBSUFBQUlKQUpiaWZ5cEZaOVkzS3hFQUFCQklBTUFHL3RCc2JiNGZ1SjhBQUlCQUFnQUFBZ2tBQUFna0FBQWdrQUFBZ0VBQ0FBQUNDUUFBQ0NRQUFDQ1FBQUNBUUFJQUFBSUpBQUFJSkFBQUlKQUFBSUJBQWdBQUFna0EyT0REKzdlelB3S3Y4UDNBL1FRQUFBUVNBQ3psMXovL212MFI0RERXTnlzUkFBQVE2TWZaSHdENEpPbjNhMi9DTUo4YkFOZ282YUN1eFBjQzJ3Z0FBQWdrQUFBZ2tBQ0FCN2h1WG92dkE3WVRBQ3pISDRqUmtYWE5hZ1FBQUFRU0FQQWcxODVyOEQzQVl3UUFBQVFTQUFBUVNBQ3dwQ3AvTU9YNmVhNHF6Ny9LZWlhTEFBQ0FRQUlBZHFyeUZ0cU41dzc3Q0FBQUNDUUFXRmFsMzAyOWpaNnIwdk91dEk3SklnQmdrRXFIVW1XZU00d2hBQUFna0FCZ2FkV3VUNzJkSHF2YTg2MjJmc2tpQUdDd2FvZFVGWjRyakNVQUFDQ1FBR0I1RmE5UnZhMk9WZkY1Vmx5M1pCRUFjSkNLaDlhS1BFYzRoZ0NnaEtwdlV3NnZmYW8rdjZycmxTd0NBQTVXOVJDYnpYT0RZd2tBQUFna0FDaWo4cldxdDlsdEtqK3Z5dXVVTEFJQVRsTDVVRHVUNXdUbkVBQ1VVdjN0NnNQN3R3NjRLem84bStycmt5d0NBQ2FvZnRDTjVubkErUVFBNVhSNXkzTG9mZExsT1hSWmwrUVFBREJSbDhQdlVlbi8vRERUbTZlbmR4OW5md2g0aE1PRFZYajdweUkzQUFBUVNBQlFscmN1Vm1BZFVwVUFBSUJBQW9EU3ZIMHhrL1ZIWlFLQThneGhackR1cUU0QUFFQWdBVUFMM3NZNGsvVkdCd0lBQUFJSkFOcndWc1lackRPNkVBQzBZamh6Sk91TFRnUUE3UmpTSE1HNm9oc0JBQUNCQkFBdGVWdGpKT3VKamdRQWJSbmFqR0FkMFpVQW9EWERtejJzSHpvVEFBQVFTQURRbnJjNEhtSGQwSjBBSUlKaHpoYldDd2tFQURFTWRlNWhuWkJDQUJERmNPYzExZ2RKQkFCeERIbSt4N29nalFBZ2ttSFAxNndIRWdrQVlobjZYQzdXQWJuZVBEMjkremo3UThCTUg5Ni9uZjBSaHZuSHYvOXorSC9IZi8vMXo4UC9PODdpOENlWkFJQkxqUWc0NDNBZnBVSWtPUHhKSndEZ2I2dEVRS1dEZnF0VndzRGhEd0lBdm5GMkJIUSs3TzkxZGhRNC9PRVRBUURQSEJrQkR2emJqZ3dDaHo5OElRRGdpaEVoNE1EZmIwUVFPUGpoSlFFQXIzZ2tBaHo2eDNra0Joeis4SDBDQUc2NEp3SWMrdWU3SndZYy9uQ2RBSUE3UFE4QmgvNDZuc2VBZ3g5dUV3Q3d3UisvL3piN0kzRERUei8vTXZzalFBa0NBRzV3Nk5jbEJ1QTZBUUJYT1BqN0VBTHdrZ0NBWnh6OGZRa0IrRUlBd01XaG4wZ01rRTRBRU0zQmp4QWdsUUFna29PZjU0UUFhUVFBVVJ6ODNDSUVTQ0VBaU9EZ1p5c2hRSGNDZ05ZYy9Pd2xCT2pxaDlrZkFJN2k4R2NFNjRpdTNBRFFqb0hOVWR3RzBJa0FvQTBIUDJjUkFuUWdBQ2pQd2M4c1FvREsvQTBBcFRuOG1jbjZvekkzQUpSazhMSWF0d0ZVNHdhQWNoeityTWk2cEJvM0FKUmh3RktGMndBcWNBTkFDUTUvS3JGZXFVQUFzRHpEbElxc1cxYm5Kd0NXWllEU2haOEVXSkViQUpiazhLY1Q2NWtWQ1FDV1kxalNrWFhOYXZ3RXdESU1TRkw0U1lBVnVBRmdDUTUva2xqdnJFQUFNSjFoU0NMcm50a0VBRk1aZ2lTei9wbkozd0F3aGNFSDMvSjNBWnpORFFDbmMvakRTL1lGWnhNQW5NcVFnK3ZzRDg0a0FEaU40UWEzMlNlY1JRQndDa01ON21lL2NBWUJ3T0VNTTlqT3Z1Rm9Bb0JER1dMd09QdUhJd2tBRG1ONHdYNzJFVWNSQUJ6QzBJSng3Q2VPSUFBWXpyQ0M4ZXdyUmhNQURHVkl3WEhzTDBZU0FBeGpPTUh4N0ROR0VRQU1ZU2pCZWV3M1JoQUE3R1lZd2Zuc08vWVNBT3hpQ01FODloOTdDQUFlWnZqQWZQWWhqeElBUE1UUWdYWFlqenhDQUFCQUlBSEFadDQyWUQzMkpWc0pBRFl4WkdCZDlpZGJDQUR1WnJqQSt1eFQ3aVVBdUl1aEFuWFlyOXhEQUFCQUlBSEFUZDRtb0I3N2xsc0VBSzh5UktBdSs1ZlhDQUN1TWp5Z1B2dVlhd1FBQUFRU0FIeVh0d2JvdzM3bWV3UUFMeGdXMEk5OXpYTUNnRzhZRXRDWC9jM1hCQUFBQkJJQS9KKzNBK2pQUHVjekFjRGxjakVVSUluOXp1VWlBQUFna2dEQTJ3QUVzdThSQU9FTUFjaGwvMmNUQUFBUVNBQUVVLytBT1pCTEFBQkFJQUVRU3ZVRG41a0htUVFBQUFRU0FJSFVQdkNjdVpCSEFJU3h5WUZyekljc0FnQUFBZ21BSU9vZXVNV2N5Q0VBQUNDUUFBaWg2b0Y3bVJjWkJBQUFCQklBQWRROHNKVzUwWjhBQUlCQUFxQTVGUTg4eXZ6b1RRQUFRQ0FCMEpoNkIvWXlSL29TQUFBUVNBQUFRQ0FCMEpSck8yQVU4NlFuQVFBQWdRUkFRMm9kR00xYzZVY0FBRUFnQWRDTVNnZU9ZcjcwSWdBQUlKQUFBSUJBQXFBUjEzUEEwY3laUGdRQUFBUVNBQUFRU0FBMDRWb09PSXQ1MDRNQUFJQkFBZ0FBQWdtQUJsekhBV2N6ZCtvVEFBQVFTQUFBUUNBQlVKeHJPR0FXODZjMkFRQUFnUVFBQUFRU0FJVzVmZ05tTTRmcUVnQUFFRWdBQUVBZ0FRQUFnUVJBVVg1M0ExWmhIdFVrQUFBZ2tBQUFnRUFDQUFBQ0NZQ0MvTjRHck1aY3FrY0FBRUFnQVFBQWdRUUFBQVFTQUFBUVNBQVU0dzl0Z0ZXWlQ3VUlBQUFJSkFBQUlKQUFBSUJBQWdBQUFna0FBQWdrQUFyeEY3YkE2c3lwT2dRQUFBUVNBQUFRU0FBQVFDQUJBQUNCQkFBQUJCSUFBQkJJQUFCQUlBRUFBSUVFUUJIKzVScEFGZVpWRFFJQUFBSUpBQUFJSkFBQUlKQUFBSUJBQWdBQUFna0FBQWdrQUFBZ2tBQUFnRUFDQUFBQ0NRQUFDQ1FBQUNDUUFBQ0FRQUlBQUFJSkFBQUlKQUFBSUpBQUFJQkFBZ0FBQWdrQUFBZ2tBQUFna0FBQWdFQUNBQUFDQ1FBQUNDUUFBQ0NRQUFDQVFBS2dpSjkrL21YMlJ3QzRpM2xWZ3dBQWdFQUNBQUFDQ1FBQUNDUUFBQ0NRQUFDQVFBSUFBQUlKQUFBSUpBQUFJSkFBS01TL1hBTlluVGxWaHdBQWdFQUNBQUFDQ1FBQUNDUUFBQ0NRQUFDQVFBS2dHSDloQzZ6S2ZLcEZBQUJBSUFFQUFJRUVBQUFFRWdBQUVFZ0FGT1FQYllEVm1FdjFDQUFBQ0NRQUFDQ1FBQUNBUUFLZ0tMKzNBYXN3ajJvU0FBQVFTQUFBUUNBQkFBQ0JCRUJoZm5jRFpqT0g2aElBQUJCSUFBQkFJQUZRbk9zM1lCYnpwellCQUFDQkJBQUFCQklBRGJpR0E4NW03dFFuQUFBZ2tBQUFnRUFDb0FuWGNjQlp6SnNlQkFBQUJCSUFBQkJJQURUaVdnNDRtam5UaHdBQWdFQUNBQUFDQ1lCbVhNOEJSekZmZWhFQUFCQklBRFNrMG9IUnpKVitCQUFBQkJJQVRhbDFZQlR6cENjQkFBQ0JCQUFBQkJJQWpibTJBL1l5Ui9vU0FBQVFTQUEwcDk2QlI1a2Z2UWtBQUFna0FBS29lR0FyYzZNL0FRQUFnUVJBQ0RVUDNNdTh5Q0FBQUNDUUFBaWk2b0ZieklrY0FnQUFBZ21BTU9vZXVNWjh5Q0lBQXRua3dIUG1RaDRCQUFDQkJFQW90UTk4Wmg1a0VnQUFFRWdBQkZQOWdEbVFTd0FBUUNBQkVFNzlReTc3UDVzQXdCQ0FRUFk5QWdBQUFna0FMcGVMdHdGSVlyOXp1UWdBdm1Jb1FILzJPWjhKQUFBSUpBRDRocmNENk12KzVtc0NnQmNNQ2VqSHZ1WTVBY0IzR1JiUWgvM005d2dBQUFna0FMaktXd1BVWng5empRRGdWWVlIMUdYLzhob0J3RTJHQ05SajMzS0xBQUNBUUFLQXUzaWJnRHJzVis0aEFMaWJvUUxyczArNWx3QmdFOE1GMW1WL3NvVUFZRE5EQnRaalg3S1ZBQUNBUUFLQWgzamJnSFhZanp4Q0FQQXdRd2Ztc3c5NWxBQmdGOE1INXJILzJFTUFzSnNoQk9lejc5aExBRENFWVFUbnNkOFlRUUF3aktFRXg3UFBHRVVBTUpUaEJNZXh2eGhKQURDY0lRWGoyVmVNSmdBNGhHRUY0OWhQSEVFQWNCaERDL2F6anppS0FPQlFoaGM4enY3aFNBS0F3eGxpc0oxOXc5RUVBS2N3ek9CKzlndG5FQUNjeGxDRDIrd1R6aUlBT0pYaEJ0ZlpINXhKQUhBNlF3NWVzaTg0MjV1bnAzY2ZaMzhJY3YzeCsyK3pQd0pNNWVCbkZqY0FUR1g0a2N6Nlp5WUJ3SFNHSUltc2UyWVRBQ3pCTUNTSjljNEsvQTBBeS9GM0FYVGw0R2NsYmdCWWppRkpSOVkxcXhFQUxNbXdwQlBybVJYNUNZRGwrVW1BcWh6OHJNd05BTXN6UktuSXVtVjFBb0FTREZNcXNWNnB3RThBbE9NbkFWYmw0S2NTTndDVVk4aXlJdXVTYXR3QVVKcmJBR1p6OEZPVkd3QktNM3laeWZxak1qY0F0T0UyZ0xNNCtPbEFBTkNPRU9Bb0RuNDZFUUMwSlFRWXhjRlBSLzRHZ0xZTWJVYXdqdWpLRFFBUjNBYXdsWU9mN2dRQVVZUUF0emo0U1NFQWlDUUVlTTdCVHhvQlFEUWhnSU9mVkFJQUxrSWdrWU9mZEFJQW5oRURmVG4wNFFzQkFGY0lnVDRjL1BDU0FJQWJoRUJkRG42NFRnREFCbUpnZlE1OXVJOEFnQWVKZ1hVNDlHRTdBUUFEaUlIek9mUmhId0VBZzRtQjR6ajBZUndCQUFjU0EvczU5T0VZQWdCT0pBaHVjK0RET1FRQVRDUUlIUGd3aXdDQXhYU09Bb2M5ckVNQVFCR1Z3c0JCRCtzVEFORElHWkhnY0ljZUJBQUFCUHBoOWdjQUFNNG5BQUFna0FBQWdFQUNBQUFDQ1FBQUNDUUFBQ0NRQUFDQVFBSUFBQUlKQUFBSUpBQUFJSkFBQUlCQUFnQUFBZ2tBQUFna0FBQWdrQUFBZ0VEL0EzQ3dNS1ZoOXg4K0FBQUFBRWxGVGtTdVFtQ0MiLCJzaXplcyI6IjUxMng1MTIiLCJ0eXBlIjoiaW1hZ2UvcG5nIiwicHVycG9zZSI6ImFueSJ9XX0=">
+<link rel="icon" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAFQklEQVR4nO3dzY0UZxSF4TsWKaCRCAGJBU6AJLzzwrGx8M5JkAAskJyEg8ALuzVNTXXXf9c957zPGuiq+726XdMDw9Pz87sfBZj45ewLAPZE0LBC0LBC0LBC0LBC0LBC0LBC0LBC0LBC0LBC0LDy5uwLcPP5/dtFv/6Pv/856EoyPfGXk7ZZGvAUAt+GoFfaO+Qhwl6HoBc4OuJbiHs+viic6ayYz35tNWzoCd1iYlvfx4a+o1vMVT2vqRM29AiVaNjWr7GhB1RirtK61kch6CuKgShe85EI+n/KYShf+94IujyCcLiHPcQH7RSC072sFR80vER/bHfkRpv6SO3M13YWG/QRQa0NqdO1qOPvQ+9gazyX388z8HaRG3qvcI7agt2vr7O4LwoVYtnrz07c+HFB7+ERmy9xu+6BoBd6ZGhEvVxU0Fvfgs8IbOtrpj12RAW9xZnbkk09X0zQaZvqWtK9xwS9RYcN2eEaFBA0rBD0hE6bsdO1dBURdNIz5C0pM4gIGjkI+o6Ob/Edr6kTgoYVgoYVgoYVgoYVgoYVgoYVgoYV/pHsHZ/fv737ue9R33074zVdsKFhJSJovruWM4OIoLfo9Bbf6Vq6ImhYIegZOmzGDtegICbolGfIMUn3HhP0Vvw/hRqiglb8GReKP0vkTFFB7+GRUbOZlyPoFR4RGjGvw4/TNZb2uFEVuqETDjrhHsdEBg1fsUE7bzDne5sSG3SV58E73tMS0UHDT3zQThvN6V7Wig+6yiMEh3vYQ+Tn0Lds/Xz61z//WvX7vv7+26bXJeYXBD0wN+q18c41N3Ji/hlBjxiL+uiAp4wFTsyvEfQd3799OfsSRn34+OnsS2iLoEd0DXmIsF8j6CsqIQ8R9guCLt2Qhwg7PGiXkIeSw44M2jXkocSw475TmBJzVda9XkQFnXjAafcc8ciRdqi3JDyC2G9oYn6RMAvroBMOcCn3mdgG7X5wWzjPxjJo5wPbi+uM7IJ2PagjOM7KKmjHAzqa28xsgnY7mEdymp1F0E4HchaXGcoH7XIQHTjMUj5o4Jp00A4bpRv1mcoGrT74zpRnKxs0MEYyaOUNokJ1xnJBqw5akeKs5YIG7pEKWnFjqFObuVTQwBSZoNU2hROl2csEDcwhEbTShnClcgYSQQNztQ9aZTMkUDiL9kEDSxA0rLQOWuEtLk33M2kdNLAUQcMKQcNK26C7P6sl63w2bYMG1iBoWCFoWCFoWGkZdOcvOvCfrmfUMmhgLYKGFYKGFYKGFYKGFYKGFYKGFYKGFYKGFYKGFYKGFYKGFYKGFYKGlZZBf/j46exLwISuZ9QyaGAtgoYVgoYVgoaVtkF3/aIDvc+mbdDAGgQNKwQNK62D7vyslqr7mbQOGliKoGGlfdDd3+KSKJxF+6CBJSSCVtgM7lTOQCJoYC6ZoFU2hCOl2csEDcwhFbTSpnChNnOpoIEpckGrbQxlirOWC7pKc9BqVGcsGTRwi2zQqhtEgfJsZYOu0h58V+ozlQ4aGJIPWn2jdOIwS/mgqzwO4mwuM7QIusrnQM7gNDuboKu8DuZR3GZmFXSV3wEdyXFWdkFXeR7U3lxnZBl0le+B7cF5NrZBV3kf3FruM7EOusr/AJdImMXT8/O7H2dfxKN8//bl7Es4RULIF/Yb+lrSwV6k3XNU0FVZB5x0rxdRjxxDro8giSFfRAd94RJ2csgXBH1FNWxCfkHQI1TCJuTXCPqOrmET8m0EPdPZcRPxPAS90tGBE/A6BL2jtZET734IGlbivlMIbwQNKwQNKwQNK/8CaWKCcrX8SD0AAAAASUVORK5CYII=">
+<meta name="theme-color" content="#141414">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="KB Ledger">
+<style>
+  :root{
+    --ink-0:#141414;
+    --ink-1:#1d1d1e;
+    --ink-2:#26262a;
+    --chalk:#eae6db;
+    --steel:#9aa3ab;
+    --steel-dim:#6c7278;
+    --rust:#b8412f;
+    --rust-dim:#8f3226;
+    --blue-steel:#4d6d84;
+    --olive:#63754a;
+    --olive-bright:#7c9459;
+    --amber:#c9a24b;
+    --plum:#8a5a8f;
+    --plum-bright:#a877ad;
+    --line:#38383c;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    min-height:100vh;
+    background:
+      radial-gradient(ellipse at top, #202022 0%, var(--ink-0) 60%);
+    color:var(--chalk);
+    font-family:'JetBrains Mono', monospace;
+    display:flex;
+    justify-content:center;
+    padding:32px 16px 60px;
+  }
+  .card{
+    width:100%;
+    max-width:480px;
+  }
+  .eyebrow{
+    font-size:11px;
+    letter-spacing:.18em;
+    color:var(--steel-dim);
+    text-transform:uppercase;
+    margin-bottom:6px;
+  }
+  h1{
+    font-family:'Oswald', sans-serif;
+    font-weight:700;
+    font-size:clamp(28px,7vw,36px);
+    letter-spacing:.02em;
+    text-transform:uppercase;
+    margin:0 0 4px;
+    color:var(--chalk);
+  }
+  .sub{
+    font-size:12.5px;
+    color:var(--steel);
+    margin-bottom:28px;
+    line-height:1.5;
+  }
+  .storage-notice{
+    display:none;
+    font-size:11.5px;
+    color:var(--amber);
+    background:var(--ink-1);
+    border:1px solid var(--line);
+    border-radius:3px;
+    padding:10px 12px;
+    line-height:1.5;
+    margin:-16px 0 20px;
+  }
+  .block{
+    background:var(--ink-1);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:20px;
+    margin-bottom:14px;
+  }
+  .label-row{
+    font-size:11px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--steel-dim);
+    margin-bottom:12px;
+  }
+  .durations{
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    gap:8px;
+  }
+  .dur-btn{
+    font-family:'Oswald', sans-serif;
+    font-weight:600;
+    font-size:15px;
+    background:var(--ink-2);
+    border:1px solid var(--line);
+    color:var(--chalk);
+    border-radius:3px;
+    padding:10px 0;
+    cursor:pointer;
+    transition:transform .08s ease, background .15s ease, border-color .15s ease;
+  }
+  .dur-btn:hover{border-color:var(--steel-dim);}
+  .dur-btn.active{
+    background:var(--rust);
+    border-color:var(--rust);
+    color:#fff;
+    transform:translateY(1px);
+  }
+  .dur-btn:focus-visible, button:focus-visible{
+    outline:2px solid var(--olive-bright);
+    outline-offset:2px;
+  }
+  .generate-btn{
+    width:100%;
+    margin-top:16px;
+    font-family:'Oswald', sans-serif;
+    font-weight:700;
+    font-size:16px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    background:var(--rust);
+    border:1px solid var(--rust-dim);
+    color:#fff;
+    padding:14px 0;
+    border-radius:3px;
+    cursor:pointer;
+    transition:background .15s ease;
+  }
+  .generate-btn:hover{background:var(--rust-dim);}
+  .generate-btn:disabled{opacity:.4; cursor:default;}
+
+  #resultWrap{display:none;}
+  #resultWrap.show{display:block;}
+
+  .plate{
+    background:var(--ink-2);
+    border:1px solid var(--line);
+    border-left:4px solid var(--steel);
+    border-radius:3px;
+    padding:12px 14px;
+    margin-bottom:8px;
+    opacity:0;
+    animation:enter .35s ease forwards;
+  }
+  .plate.cat-precision{border-left-color:var(--chalk);}
+  .plate.cat-strength{border-left-color:var(--blue-steel);}
+  .plate.cat-ballistic{border-left-color:var(--rust);}
+  .plate.cat-pull{border-left-color:var(--amber);}
+
+  .complex-card{
+    background:var(--ink-2);
+    border:1px solid var(--line);
+    border-left:4px solid var(--plum);
+    border-radius:3px;
+    padding:14px;
+    margin-bottom:8px;
+    opacity:0;
+    animation:enter .35s ease forwards;
+  }
+  .complex-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:8px;
+    margin-bottom:10px;
+  }
+  .complex-title{
+    font-family:'Oswald', sans-serif;
+    font-weight:700;
+    font-size:16px;
+    letter-spacing:.02em;
+    text-transform:uppercase;
+  }
+  .complex-tag{
+    font-size:10px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--steel-dim);
+    white-space:nowrap;
+  }
+  .complex-members{
+    list-style:none;
+    counter-reset:member;
+    margin:0 0 10px;
+    padding:0;
+  }
+  .complex-members li{
+    font-size:14px;
+    font-weight:600;
+    padding:3px 0 3px 22px;
+    position:relative;
+    color:var(--chalk);
+  }
+  .complex-members li::before{
+    counter-increment:member;
+    content:counter(member) '.';
+    position:absolute;
+    left:0;
+    color:var(--plum-bright);
+    font-weight:700;
+  }
+  .complex-meta{
+    font-size:12.5px;
+    color:var(--steel);
+    line-height:1.5;
+  }
+  .complex-meta b{color:var(--chalk); font-weight:600;}
+  @keyframes enter{
+    from{opacity:0; transform:translateY(6px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+  .plate-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:8px;
+  }
+  .plate-name{
+    font-family:'Oswald', sans-serif;
+    font-weight:600;
+    font-size:15.5px;
+    letter-spacing:.01em;
+    text-transform:uppercase;
+  }
+  .plate-tag{
+    font-size:10px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--steel-dim);
+    white-space:nowrap;
+  }
+  .plate-scheme{
+    font-size:13.5px;
+    color:var(--steel);
+    margin-top:4px;
+  }
+  .plate-scheme b{color:var(--chalk); font-weight:600;}
+
+  .budget-bar-wrap{margin:16px 0 4px;}
+  .budget-bar{
+    height:6px;
+    background:var(--ink-2);
+    border-radius:3px;
+    overflow:hidden;
+    border:1px solid var(--line);
+  }
+  .budget-fill{
+    height:100%;
+    background:var(--olive-bright);
+    transition:width .4s ease;
+  }
+  .budget-label{
+    font-size:11.5px;
+    color:var(--steel-dim);
+    margin-top:6px;
+  }
+
+  .action-row{
+    display:flex;
+    gap:8px;
+    margin-top:16px;
+  }
+  .btn-secondary{
+    flex:1;
+    background:transparent;
+    border:1px solid var(--line);
+    color:var(--steel);
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    padding:11px 0;
+    border-radius:3px;
+    cursor:pointer;
+  }
+  .btn-secondary:hover{border-color:var(--steel-dim); color:var(--chalk);}
+  .btn-complete{
+    flex:1.4;
+    background:var(--olive);
+    border:1px solid var(--olive);
+    color:#fff;
+    font-family:'JetBrains Mono', monospace;
+    font-weight:600;
+    font-size:12.5px;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    padding:11px 0;
+    border-radius:3px;
+    cursor:pointer;
+    transition:background .15s ease;
+  }
+  .btn-complete:hover{background:var(--olive-bright);}
+  .btn-complete:disabled{opacity:.45; cursor:default;}
+
+  .method-note{
+    font-size:11.5px;
+    color:var(--steel-dim);
+    line-height:1.5;
+    margin-top:14px;
+    border-top:1px dashed var(--line);
+    padding-top:12px;
+  }
+
+  .footer-block{margin-top:6px;}
+  .chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;}
+  .chip{
+    font-size:11px;
+    background:var(--ink-2);
+    border:1px solid var(--line);
+    color:var(--steel);
+    padding:4px 8px;
+    border-radius:20px;
+  }
+  .recent-row{
+    display:flex;
+    justify-content:space-between;
+    font-size:12px;
+    color:var(--steel);
+    padding:6px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .recent-row:last-child{border-bottom:none;}
+  .recent-date{color:var(--steel-dim);}
+  .placeholder{font-size:12px; color:var(--steel-dim); font-style:normal;}
+  .reset-link{
+    display:inline-block;
+    margin-top:14px;
+    font-size:11px;
+    color:var(--steel-dim);
+    text-decoration:underline;
+    cursor:pointer;
+    background:none;
+    border:none;
+    padding:0;
+    font-family:'JetBrains Mono', monospace;
+  }
+  .reset-link:hover{color:var(--rust);}
+  .file-tip{
+    font-size:10.5px;
+    color:var(--steel-dim);
+    line-height:1.5;
+    margin-top:10px;
+  }
+</style>
+</head>
+<body>
+<noscript>
+  <div style="max-width:480px;margin:32px auto;padding:20px;background:#1d1d1e;color:#eae6db;font-family:sans-serif;border:1px solid #38383c;border-radius:4px;">
+    This tool requires JavaScript to run.<br><br>
+    If you opened it from Files or an attachment on iPhone, you likely landed on iOS Quick Look, which doesn't run JavaScript: tap the share icon and choose <b>"Open in Safari"</b> instead of the preview.
+  </div>
+</noscript>
+<div class="card">
+  <div class="eyebrow">StrongFirst · KB Skill Practice</div>
+  <h1>KB Ledger</h1>
+  <div class="sub">Workout generator for kettlebell skill maintenance, single and double KB. Sessions always capped at 35 minutes.</div>
+  <div class="storage-notice" id="storageNotice">History isn't available in this browser: the generator still works, but sessions won't be saved.</div>
+
+  <div class="block">
+    <div class="label-row">Time available</div>
+    <div class="durations" id="durations"></div>
+    <button class="generate-btn" id="genBtn">Generate workout</button>
+  </div>
+
+  <div id="resultWrap">
+    <div class="block" id="planBlock">
+      <div class="label-row">Session</div>
+      <div id="plates"></div>
+      <div class="budget-bar-wrap">
+        <div class="budget-bar"><div class="budget-fill" id="budgetFill"></div></div>
+        <div class="budget-label" id="budgetLabel"></div>
+      </div>
+      <div class="action-row">
+        <button class="btn-secondary" id="regenBtn">Regenerate</button>
+        <button class="btn-complete" id="completeBtn">Mark as completed</button>
+      </div>
+      <div class="method-note">Load is whatever allows flawless technique — this is skill practice, not conditioning.</div>
+    </div>
+  </div>
+
+  <div class="block footer-block">
+    <div class="label-row">Due for practice</div>
+    <div class="chips" id="dueChips"><span class="placeholder">No history logged yet.</span></div>
+  </div>
+
+  <div class="block footer-block">
+    <div class="label-row">Recent sessions logged</div>
+    <div id="recentList"><span class="placeholder">No sessions logged yet.</span></div>
+    <button class="reset-link" id="resetBtn">Reset history</button>
+    <div class="file-tip">To keep your history: always reopen this same file, don't re-download it each time. On iPhone, Chrome's menu has "Add to Home Screen" so you can open it in one tap.</div>
+  </div>
+</div>
+
+<script>
+const EXS = [
+  // Precision — stability/mobility/joint-centration skills
+  {id:'tgu', name:'Get-Up', cat:'precision', cost:9, variant:null, sets:[3,4], reps:[3,5], rest:'full recovery, ~90″', sidedness:'always', schemes:['straight']},
+  {id:'windmill', name:'Windmill', cat:'precision', cost:6, variant:null, sets:[3,4], reps:[3,5], rest:'full recovery, ~90″', sidedness:'always', schemes:['straight']},
+  {id:'bentpress', name:'Bent Press', cat:'precision', cost:7, variant:null, sets:[3,4], reps:[3,4], rest:'full recovery, ~90″', sidedness:'always', schemes:['straight']},
+  {id:'halo', name:'Halo', cat:'precision', cost:3, variant:null, sets:[2,3], reps:[3,5], rest:'~45″', sidedness:'always', schemes:['straight']},
+  {id:'sld', name:'Single Leg Deadlift', cat:'precision', cost:5, variant:null, sets:[3,4], reps:[3,5], rest:'60-75″', sidedness:'always', schemes:['straight']},
+  {id:'bottomup', name:'Bottom-Up Press', cat:'precision', cost:6, variant:['1 KB','Double KB'], sets:[3,4], reps:[3,5], rest:'full recovery, ~90″', sidedness:'variant', schemes:['straight']},
+
+  // Pull — rows and anti-rotation core work
+  {id:'gorillarow', name:'Gorilla Row', cat:'pull', cost:5, variant:null, sets:[3,4], reps:[3,5], rest:'60-75″', sidedness:'always', schemes:['straight']},
+  {id:'renegaderow', name:'Renegade Row', cat:'pull', cost:5, variant:null, sets:[3,4], reps:[3,5], rest:'60-75″', sidedness:'always', schemes:['straight']},
+  {id:'pullup', name:'Pull Up', cat:'pull', cost:4, variant:null, sets:[3,5], reps:[3,5], rest:'90″', sidedness:'never', schemes:['straight']},
+
+  // Strength — loaded grinds and combos
+  {id:'pushup', name:'Push Up', cat:'strength', cost:3, variant:null, sets:[3,4], reps:[5,10], rest:'~60″', sidedness:'never', schemes:['straight']},
+  {id:'goblet', name:'Goblet Squat', cat:'strength', cost:4, variant:null, sets:[3,4], reps:[3,5], rest:'~60″', sidedness:'never', schemes:['straight','ladder','ladder_dj']},
+  {id:'frontsquat', name:'Front Squat', cat:'strength', cost:5, variant:['1 KB','Double KB'], sets:[3,4], reps:[3,5], rest:'60-90″', sidedness:'never', schemes:['straight','ladder','ladder_dj']},
+  {id:'seesawpress', name:'Seesaw Press', cat:'strength', cost:6, variant:null, sets:[3,4], reps:[3,5], rest:'75-90″', sidedness:'always', schemes:['straight','ladder']},
+  {id:'press', name:'Press', cat:'strength', cost:6, variant:['1 KB','Double KB'], sets:[3,5], reps:[3,5], rest:'60-90″', sidedness:'variant', schemes:['straight','ladder']},
+  {id:'pushpress', name:'Push Press', cat:'strength', cost:5, variant:['1 KB','Double KB'], sets:[3,5], reps:[3,5], rest:'60-90″', sidedness:'variant', schemes:['straight','ladder']},
+  {id:'vikingpushpress', name:'Viking Push Press', cat:'strength', cost:6, variant:['1 KB','Double KB'], sets:[3,5], reps:[3,5], rest:'60-90″', sidedness:'never', schemes:['straight','ladder']},
+  {id:'jerk', name:'Jerk', cat:'strength', cost:5, variant:['1 KB','Double KB'], sets:[3,5], reps:[3,5], rest:'60-90″', sidedness:'variant', schemes:['straight','ladder']},
+  {id:'cleanpress', name:'Clean and Press', cat:'strength', cost:7, variant:['1 KB','Double KB'], sets:[3,4], reps:[3,5], rest:'75-90″', sidedness:'variant', schemes:['straight'], doubleCap:4},
+  {id:'cleanfrontsquat', name:'Clean and Front Squat', cat:'strength', cost:7, variant:['1 KB','Double KB'], sets:[3,4], reps:[3,5], rest:'75-90″', sidedness:'variant', schemes:['straight'], doubleCap:4},
+  {id:'cleanjerk', name:'Clean and Jerk', cat:'strength', cost:6, variant:['1 KB','Double KB'], sets:[3,5], reps:[3,5], rest:'75-90″', sidedness:'variant', schemes:['straight'], doubleCap:4},
+
+  // Ballistic — explosive hip-hinge
+  {id:'swing', name:'Swing', cat:'ballistic', cost:5, variant:['1 KB','Double KB'], sets:[4,6], reps:[6,10], rest:'45-75″', sidedness:'never', schemes:['straight','ladder','ladder_dj']},
+  {id:'clean', name:'Clean', cat:'ballistic', cost:4, variant:['1 KB','Double KB'], sets:[4,5], reps:[3,5], rest:'45-60″', sidedness:'variant', schemes:['straight'], doubleCap:4},
+  {id:'snatch', name:'Snatch', cat:'ballistic', cost:6, variant:['1 KB','Double KB'], sets:[4,6], reps:[6,8], rest:'60-75″', sidedness:'variant', schemes:['straight']},
+];
+const CAT_ORDER = {precision:0, pull:1, strength:2, ballistic:3};
+const CAT_LABEL = {precision:'Precision', pull:'Pull', strength:'Strength', ballistic:'Ballistic'};
+const DURATIONS = [10,15,20,25,30,35];
+
+let selectedMinutes = 20;
+let historyData = [];
+let currentPlan = null;
+
+function randInt(a,b){ return Math.floor(Math.random()*(b-a+1))+a; }
+
+function maxCount(total){
+  if(total<=15) return 2;
+  if(total<=24) return 3;
+  if(total<=30) return 4;
+  return 5;
+}
+
+function computeWeights(history){
+  const now = Date.now();
+  const lastSeen = {};
+  history.forEach(sess=>{
+    const t = new Date(sess.date).getTime();
+    sess.ex.forEach(item=>{
+      if(!lastSeen[item.id] || t > lastSeen[item.id]) lastSeen[item.id] = t;
+    });
+  });
+  return EXS.map(e=>{
+    if(lastSeen[e.id]==null) return 30;
+    const d = (now - lastSeen[e.id])/86400000;
+    return Math.min(Math.max(d,0.5),30);
+  });
+}
+
+function weightedShuffle(items, weights){
+  return items.map((it,i)=>({it,key:Math.pow(Math.random(),1/Math.max(weights[i],0.01))}))
+    .sort((a,b)=>b.key-a.key)
+    .map(x=>x.it);
+}
+
+// Tracks which variant (e.g. 1 KB vs Double KB) was used last time this
+// exercise appeared, and forces a different one this time. This is what
+// guarantees double KB actually resurfaces instead of being a 50/50 coin
+// flip that can miss it several sessions in a row.
+function pickVariant(exercise, history){
+  if(!exercise.variant) return null;
+  let lastVariant = null, lastTime = -Infinity;
+  history.forEach(sess=>{
+    const t = new Date(sess.date).getTime();
+    sess.ex.forEach(item=>{
+      if(item.id === exercise.id && item.variant && t > lastTime){
+        lastTime = t; lastVariant = item.variant;
+      }
+    });
+  });
+  if(!lastVariant) return exercise.variant[randInt(0, exercise.variant.length-1)];
+  const others = exercise.variant.filter(v=>v!==lastVariant);
+  return others[randInt(0, others.length-1)];
+}
+
+// Per-variant "days since last used" for the due-list, so Double KB work
+// shows up explicitly when it's the one being neglected.
+function variantDueCandidates(exercise, history){
+  const now = Date.now();
+  const lastSeen = {};
+  history.forEach(sess=>{
+    const t = new Date(sess.date).getTime();
+    sess.ex.forEach(item=>{
+      if(item.id === exercise.id && item.variant){
+        if(!lastSeen[item.variant] || t > lastSeen[item.variant]) lastSeen[item.variant] = t;
+      }
+    });
+  });
+  return exercise.variant.map(v=>{
+    const w = lastSeen[v]==null ? 30 : Math.min(Math.max((now-lastSeen[v])/86400000,0.5),30);
+    return {label: formatExerciseName(exercise, v), w};
+  });
+}
+
+// Puts "Double" straight into the name for double-KB work (e.g. "Double Press")
+// so it's unmistakable at a glance mid-set. Single-bell variants stay plain;
+// swing keeps a short parenthetical since it has a third, non-double option.
+function formatExerciseName(exercise, variant){
+  if(!variant) return exercise.name;
+  if(variant === 'Double KB') return 'Double ' + exercise.name;
+  if(exercise.variant && exercise.variant.length > 2) return exercise.name + ' (' + variant + ')';
+  return exercise.name;
+}
+
+// Picks an execution mode for this exercise instance. "Serie dirette" is
+// weighted heavier so it stays the default; the others are genuine variety,
+// not the norm every time.
+function pickScheme(schemes){
+  if(schemes.length === 1) return schemes[0];
+  const weighted = [];
+  schemes.forEach(s=>{
+    const w = s === 'straight' ? 2 : 1;
+    for(let i=0;i<w;i++) weighted.push(s);
+  });
+  return weighted[randInt(0, weighted.length-1)];
+}
+
+// Builds the actual prescription (sets/reps, or ladder structure) for one
+// standalone exercise instance, respecting doubleCap (e.g. clean-family lifts
+// never exceed 5 reps in a single rung/set, 4 when Double KB).
+function buildScheme(exercise, variant){
+  const scheme = pickScheme(exercise.schemes);
+  const capAt = (max) => (exercise.doubleCap && variant === 'Double KB')
+    ? Math.min(max, exercise.doubleCap) : max;
+
+  if(scheme === 'ladder'){
+    const ladders = [[1,2,3],[1,2,3,4],[1,2,3,4,5]];
+    const valid = ladders.filter(l => l[l.length-1] <= capAt(99));
+    const rungs = valid[randInt(0, valid.length-1)];
+    const climbs = randInt(2,3);
+    return {scheme, rungs, climbs};
+  }
+  if(scheme === 'ladder_dj'){
+    const options = [[2,3,5],[2,3,5,10]];
+    const valid = options.filter(l => l[l.length-1] <= capAt(99));
+    const rungs = (valid.length ? valid : options)[randInt(0, (valid.length?valid.length:options.length)-1)];
+    const climbs = randInt(1,2);
+    return {scheme, rungs, climbs};
+  }
+  // straight
+  const sets = randInt(exercise.sets[0], exercise.sets[1]);
+  const repsMax = capAt(exercise.reps[1]);
+  const repsMin = Math.min(exercise.reps[0], repsMax);
+  const reps = randInt(repsMin, repsMax);
+  return {scheme:'straight', sets, reps};
+}
+
+// Ladders run a little longer than a plain straight set of the same
+// exercise, so the time budget accounts for that.
+function effectiveCost(exercise, schemeResult){
+  const mult = {straight:1, ladder:1.3, ladder_dj:1.4}[schemeResult.scheme] || 1;
+  return Math.max(2, Math.round(exercise.cost * mult));
+}
+
+// Turns a scheme result into the line shown on the card.
+function schemeToText(res, exercise, perSide){
+  const perSideTxt = perSide ? ' per side' : '';
+  if(res.scheme === 'ladder'){
+    return `<b>Ladder ${res.rungs.join('-')}${perSideTxt} × ${res.climbs} climbs</b> — 10-20″ between rungs, full recovery between climbs`;
+  }
+  if(res.scheme === 'ladder_dj'){
+    return `<b>Dan John ladder ${res.rungs.join('-')}${perSideTxt} × ${res.climbs} climb${res.climbs>1?'s':''}</b> — 15-20″ between rungs`;
+  }
+  return `<b>${res.sets} × ${res.reps}${perSideTxt}</b> — ${exercise.rest}`;
+}
+
+// COMPLEX and CHAIN are multi-exercise blocks built around ONE shared
+// kettlebell setup (the bell(s) never touch the ground until the whole
+// block is done), so they're generated separately from single-exercise
+// schemes above:
+//  - Complex: N reps of exercise 1, then N reps of exercise 2, etc. = 1 round.
+//    Rest, then repeat for the planned number of rounds.
+//  - Chain: 1 rep of each exercise in sequence, that micro-cycle repeated
+//    X times back to back with zero rest = 1 round. Rest, then repeat for
+//    the planned number of rounds.
+// Precision work is excluded (too technical to chain under fatigue), Push Up
+// and Pull Up too (no bell involved, breaks the bell-never-drops premise), and
+// so are Gorilla Row / Renegade Row: both require setting the bells down,
+// bracing into position, working the set, then standing back up — too big a
+// transition to stay inside a continuous complex/chain flow.
+const BLOCK_EXCLUDED = new Set(['pushup','pullup','cleanpress','cleanfrontsquat','cleanjerk','gorillarow','renegaderow']);
+
+function blockEligible(exercise, variant){
+  if(exercise.cat === 'precision') return false;
+  if(BLOCK_EXCLUDED.has(exercise.id)) return false;
+  // Goblet Squat is by definition a single-bell, chest-held squat — the
+  // double-bell rack version is already its own exercise (Front Squat).
+  if(exercise.id === 'goblet') return variant === '1 KB';
+  // Seesaw Press is inherently a two-bell alternating press, no variant toggle.
+  if(exercise.id === 'seesawpress') return variant === 'Double KB';
+  return !!exercise.variant;
+}
+
+function buildBlock(weightMap){
+  const blockType = Math.random() < 0.5 ? 'complex' : 'chain';
+  const variant = Math.random() < 0.5 ? '1 KB' : 'Double KB';
+  const eligible = EXS.filter(e => blockEligible(e, variant));
+  if(eligible.length < 3) return null;
+
+  const shuffled = weightedShuffle(eligible, eligible.map(e => weightMap[e.id]));
+  const memberCount = Math.min(shuffled.length, Math.random() < 0.5 ? 3 : 4);
+  const members = shuffled.slice(0, memberCount);
+
+  if(blockType === 'complex'){
+    const reps = memberCount >= 4 ? randInt(2,3) : randInt(2,4);
+    const rounds = randInt(2,3);
+    const cost = Math.max(4, Math.round(memberCount*reps*0.15*rounds + 1.5*(rounds-1)));
+    return {blockType, variant, members, reps, rounds, cost};
+  } else {
+    const cycles = memberCount >= 4 ? randInt(2,3) : randInt(2,4);
+    const rounds = randInt(2,3);
+    const cost = Math.max(4, Math.round(memberCount*cycles*0.12*rounds + 1.75*(rounds-1)));
+    return {blockType, variant, members, cycles, rounds, cost};
+  }
+}
+
+function generatePlan(totalMinutes){
+  const weights = computeWeights(historyData);
+  const weightMap = {};
+  EXS.forEach((e,i)=>{ weightMap[e.id] = weights[i]; });
+
+  // Occasionally build the session around one Complex or Chain block
+  // (needs enough time to be worth it). The rest of the budget still goes
+  // to individual exercises — typically precision work, since the block
+  // already covers pull/strength/ballistic.
+  let block = null;
+  let usedIds = new Set();
+  if(totalMinutes >= 18 && Math.random() < 0.4){
+    const built = buildBlock(weightMap);
+    if(built && built.cost <= totalMinutes){
+      block = built;
+      block.members.forEach(m=>usedIds.add(m.id));
+    }
+  }
+
+  let budget = totalMinutes - (block ? block.cost : 0);
+  const remainingExs = EXS.filter(e=>!usedIds.has(e.id));
+  const pool = weightedShuffle(remainingExs, remainingExs.map(e=>weightMap[e.id]));
+  const maxN = maxCount(totalMinutes);
+  let chosen = [];
+
+  for(const e of pool){
+    if(chosen.length >= maxN) break;
+    const variant = pickVariant(e, historyData);
+    const schemeResult = buildScheme(e, variant);
+    const cost = effectiveCost(e, schemeResult);
+    if(cost <= budget){
+      chosen.push({e, variant, schemeResult, cost});
+      budget -= cost;
+    }
+  }
+
+  const cats = block
+    ? new Set(block.members.map(m=>m.cat))
+    : new Set(chosen.map(c=>c.e.cat));
+  const catsToFill = block ? ['precision'] : ['precision','pull','strength','ballistic'];
+  catsToFill.forEach(cat=>{
+    if(!cats.has(cat) && chosen.length < maxN){
+      const alreadyIn = new Set(chosen.map(c=>c.e.id));
+      const candidateEx = pool.find(e=>e.cat===cat && !alreadyIn.has(e.id));
+      if(candidateEx){
+        const variant = pickVariant(candidateEx, historyData);
+        const schemeResult = buildScheme(candidateEx, variant);
+        const cost = effectiveCost(candidateEx, schemeResult);
+        if(cost <= budget){
+          chosen.push({e:candidateEx, variant, schemeResult, cost});
+          budget -= cost;
+          cats.add(cat);
+        }
+      }
+    }
+  });
+
+  chosen.sort((a,b)=>CAT_ORDER[a.e.cat]-CAT_ORDER[b.e.cat]);
+
+  const plan = chosen.map(c=>{
+    const e = c.e, variant = c.variant;
+    // Double KB work on a normally-unilateral lift becomes bilateral/simultaneous,
+    // so "per lato" only applies when sidedness demands it regardless of variant,
+    // or when the lift is unilateral AND the single-bell variant was picked.
+    const perSide = e.sidedness === 'always' ? true
+      : e.sidedness === 'never' ? false
+      : variant !== 'Double KB';
+    const displayName = formatExerciseName(e, variant);
+    const schemeText = schemeToText(c.schemeResult, e, perSide);
+    return {type:'single', id:e.id, name:e.name, displayName, cat:e.cat, variant, schemeText, cost:c.cost};
+  });
+
+  if(block){
+    plan.push({
+      type:'block',
+      blockType: block.blockType,
+      variant: block.variant,
+      members: block.members,
+      reps: block.reps,
+      cycles: block.cycles,
+      rounds: block.rounds,
+      cost: block.cost
+    });
+  }
+
+  const usedTime = chosen.reduce((s,c)=>s+c.cost,0) + (block ? block.cost : 0);
+  return {plan, usedTime, totalMinutes};
+}
+
+function renderPlan(result){
+  const platesEl = document.getElementById('plates');
+  platesEl.innerHTML = '';
+  result.plan.forEach((p,i)=>{
+    const div = document.createElement('div');
+    div.style.animationDelay = (i*0.06)+'s';
+
+    if(p.type === 'block'){
+      div.className = 'complex-card';
+      const title = p.blockType === 'complex' ? 'Complex' : 'Chain';
+      const memberNames = p.members.map(m => formatExerciseName(m, p.variant));
+      const catsPresent = [...new Set(p.members.map(m=>m.cat))]
+        .sort((a,b)=>CAT_ORDER[a]-CAT_ORDER[b]).map(c=>CAT_LABEL[c]).join(' · ');
+      const meta = p.blockType === 'complex'
+        ? `<b>${p.reps} reps each</b>, KB never set down — then rest 90-120″. Repeat for <b>${p.rounds} total rounds</b>.`
+        : `<b>1 rep each</b> in sequence, repeated <b>×${p.cycles}</b> with no break (= 1 round) — then rest 90-120″. Repeat for <b>${p.rounds} total rounds</b>.`;
+      div.innerHTML = `
+        <div class="complex-header">
+          <span class="complex-title">${title} — ${p.variant}</span>
+          <span class="complex-tag">${catsPresent}</span>
+        </div>
+        <ol class="complex-members">${memberNames.map(n=>`<li>${n}</li>`).join('')}</ol>
+        <div class="complex-meta">${meta}</div>
+      `;
+    } else {
+      div.className = 'plate cat-'+p.cat;
+      div.innerHTML = `
+        <div class="plate-top">
+          <span class="plate-name">${p.displayName}</span>
+          <span class="plate-tag">${CAT_LABEL[p.cat]}</span>
+        </div>
+        <div class="plate-scheme">${p.schemeText}</div>
+      `;
+    }
+    platesEl.appendChild(div);
+  });
+
+  const pct = Math.min(100, Math.round((result.usedTime/result.totalMinutes)*100));
+  document.getElementById('budgetFill').style.width = pct+'%';
+  document.getElementById('budgetLabel').textContent =
+    result.usedTime+' min used of '+result.totalMinutes+' min available';
+
+  document.getElementById('resultWrap').classList.add('show');
+  document.getElementById('completeBtn').disabled = false;
+  document.getElementById('completeBtn').textContent = 'Mark as completed';
+}
+
+function renderFooter(){
+  const dueEl = document.getElementById('dueChips');
+  const recentEl = document.getElementById('recentList');
+
+  if(historyData.length === 0){
+    dueEl.innerHTML = '<span class="placeholder">No history logged yet.</span>';
+    recentEl.innerHTML = '<span class="placeholder">No sessions logged yet.</span>';
+    return;
+  }
+
+  let candidates = [];
+  EXS.forEach(e=>{
+    if(e.variant){
+      candidates = candidates.concat(variantDueCandidates(e, historyData));
+    } else {
+      const now = Date.now();
+      let lastTime = null;
+      historyData.forEach(sess=>{
+        sess.ex.forEach(item=>{
+          if(item.id===e.id){
+            const t = new Date(sess.date).getTime();
+            if(lastTime==null || t>lastTime) lastTime = t;
+          }
+        });
+      });
+      const w = lastTime==null ? 30 : Math.min(Math.max((now-lastTime)/86400000,0.5),30);
+      candidates.push({label: e.name, w});
+    }
+  });
+  const ranked = candidates.sort((a,b)=>b.w-a.w).slice(0,3);
+  dueEl.innerHTML = ranked.map(r=>`<span class="chip">${r.label}</span>`).join('');
+
+  const recent = historyData.slice(-5).reverse();
+  recentEl.innerHTML = recent.map(sess=>{
+    const d = new Date(sess.date);
+    const dateStr = d.toLocaleDateString('it-IT', {day:'2-digit', month:'2-digit'});
+    const names = sess.ex.map(item=>{
+      const ex = EXS.find(e=>e.id===item.id);
+      return ex ? formatExerciseName(ex, item.variant) : item.id;
+    }).join(', ');
+    return `<div class="recent-row"><span>${names}</span><span class="recent-date">${dateStr}</span></div>`;
+  }).join('');
+}
+
+// Two very different environments open this file:
+//  - Inside Claude (live artifact preview): window.storage is Anthropic's
+//    persistence bridge.
+//  - Downloaded and opened directly in a phone browser (Chrome, Safari...):
+//    window.storage does not exist at all, but plain localStorage works
+//    fine and survives the browser being closed, as long as it's the same
+//    file/path being reopened each time.
+// So: use window.storage if present, otherwise fall back to localStorage,
+// otherwise degrade to session-only (no persistence, notice shown).
+function detectStorageMode(){
+  if(typeof window.storage !== 'undefined') return 'claude';
+  try{
+    const testKey = '__kb_ledger_test__';
+    localStorage.setItem(testKey, '1');
+    localStorage.removeItem(testKey);
+    return 'local';
+  }catch(err){
+    return 'none';
+  }
+}
+let storageMode = detectStorageMode();
+
+async function loadHistory(){
+  if(storageMode === 'none'){
+    historyData = [];
+    document.getElementById('storageNotice').style.display = 'block';
+    renderFooter();
+    return;
+  }
+  try{
+    if(storageMode === 'claude'){
+      const res = await window.storage.get('kb-history', false);
+      historyData = res && res.value ? JSON.parse(res.value) : [];
+    } else {
+      const raw = localStorage.getItem('kb-history');
+      historyData = raw ? JSON.parse(raw) : [];
+    }
+    historyData.forEach(sess=>{
+      sess.ex = sess.ex.map(item => typeof item === 'string' ? {id:item, variant:null} : item);
+    });
+  }catch(err){
+    historyData = [];
+    storageMode = 'none';
+    document.getElementById('storageNotice').style.display = 'block';
+  }
+  renderFooter();
+}
+
+async function saveHistory(){
+  if(storageMode === 'none') return;
+  try{
+    if(storageMode === 'claude'){
+      await window.storage.set('kb-history', JSON.stringify(historyData), false);
+    } else {
+      localStorage.setItem('kb-history', JSON.stringify(historyData));
+    }
+  }catch(err){
+    console.error('Storage error', err);
+    storageMode = 'none';
+    document.getElementById('storageNotice').style.display = 'block';
+  }
+}
+
+function setupDurationButtons(){
+  const wrap = document.getElementById('durations');
+  DURATIONS.forEach(m=>{
+    const btn = document.createElement('button');
+    btn.className = 'dur-btn'+(m===selectedMinutes ? ' active':'');
+    btn.textContent = m;
+    btn.setAttribute('aria-label', m+' minutes');
+    btn.addEventListener('click', ()=>{
+      selectedMinutes = m;
+      document.querySelectorAll('.dur-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+    wrap.appendChild(btn);
+  });
+}
+
+document.getElementById('genBtn').addEventListener('click', ()=>{
+  currentPlan = generatePlan(selectedMinutes);
+  renderPlan(currentPlan);
+});
+
+document.getElementById('regenBtn').addEventListener('click', ()=>{
+  currentPlan = generatePlan(selectedMinutes);
+  renderPlan(currentPlan);
+});
+
+document.getElementById('completeBtn').addEventListener('click', async ()=>{
+  if(!currentPlan) return;
+  const ex = [];
+  currentPlan.plan.forEach(p=>{
+    if(p.type === 'block'){
+      p.members.forEach(m => ex.push({id:m.id, variant:p.variant}));
+    } else {
+      ex.push({id:p.id, variant:p.variant});
+    }
+  });
+  historyData.push({date: new Date().toISOString(), ex});
+  if(historyData.length > 40) historyData = historyData.slice(-40);
+  await saveHistory();
+  renderFooter();
+  const btn = document.getElementById('completeBtn');
+  btn.textContent = 'Logged ✓';
+  btn.disabled = true;
+});
+
+document.getElementById('resetBtn').addEventListener('click', async ()=>{
+  if(!confirm('Reset your entire session history?')) return;
+  historyData = [];
+  await saveHistory();
+  renderFooter();
+});
+
+setupDurationButtons();
+loadHistory();
+</script>
+</body>
+</html>
